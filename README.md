@@ -47,6 +47,39 @@ Per l'MVP l'AI può essere simulata con servizi interni deterministici. L'integr
 
 ## Comandi attesi
 
+### Docker Compose
+
+Modo consigliato per avviare tutto in locale:
+
+```bash
+docker compose up --build
+```
+
+Servizi:
+
+- frontend: `http://127.0.0.1:5173`
+- backend API: `http://127.0.0.1:8000`
+- backend docs: `http://127.0.0.1:8000/docs`
+
+Il backend usa SQLite dentro un volume Docker persistente chiamato `backend-data`.
+
+Comandi utili:
+
+```bash
+docker compose ps
+docker compose logs -f backend
+docker compose logs -f frontend
+docker compose down
+docker compose down -v  # rimuove anche il database demo persistente
+```
+
+Smoke test con Docker acceso:
+
+```bash
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/agent/state
+```
+
 ### Backend
 
 ```bash
